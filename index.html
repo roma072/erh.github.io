@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Personal English blog by Edson R. Hurtado: family, music, IT support, Buenaventura and AI at work. SENA evidence GA4-240202501-AA1-EV03.">
+<title>El mundo según Edson R. Hurtado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: dark editorial blog feed. Hero with stats, then rows of author / post / media card. */
+  :root {
+    --bg: #141414;
+    --surface: #1A1A1A;
+    --surface-hover: #212121;
+    --border: #262626;
+    --ink: #FFFFFF;
+    --muted: #98989A;
+    --accent: #FFD11A;
+    --accent-ink: #141414;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 60;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Top Bar */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .topbar span { color: var(--accent); font-weight: 600; }
+
+  /* Navbar */
+  .navbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    background: rgba(20, 20, 20, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-links a {
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .nav-links a:hover { background: var(--surface); color: var(--ink); }
+  .cta-pill {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 9px 16px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .cta-pill:hover { opacity: 0.9; }
+
+  /* Hero */
+  .hero {
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+  }
+  .hero > * { min-width: 0; }
+  .hero-main {
+    padding: 64px 48px 64px 0;
+    border-right: 1px solid var(--border);
+  }
+  .eyebrow {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .hero p { color: var(--muted); font-size: 1.02rem; max-width: 600px; margin: 0; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    margin-top: 44px;
+  }
+  .stat {
+    padding: 24px 20px 0 0;
+    border-right: 1px solid var(--border);
+    margin-right: 20px;
+    min-width: 0;
+  }
+  .stat:last-child { border-right: none; margin-right: 0; }
+  .stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    color: var(--ink);
+  }
+  .stat strong span { color: var(--accent); }
+  .stat small { color: var(--muted); font-size: 0.8rem; }
+
+  .hero-side {
+    padding: 48px 0 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: radial-gradient(circle at top right, rgba(255, 209, 26, 0.08), transparent 65%);
+  }
+  .side-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .side-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 209, 26, 0.12);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+  .side-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 8px; }
+  .side-card p { color: var(--muted); font-size: 0.88rem; margin: 0 0 18px; }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); }
+  .btn-outline span { color: var(--accent); }
+
+  /* Section band */
+  .section-band {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 44px 0;
+  }
+  .band-tag {
+    display: inline-block;
+    background: var(--border);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .section-band h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  /* Feed */
+  .feed { padding-top: 20px; padding-bottom: 60px; }
+  .post-row {
+    display: grid;
+    grid-template-columns: 260px 1fr 220px;
+    gap: 28px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    scroll-margin-top: calc(80px + env(safe-area-inset-top, 0px));
+  }
+  .post-row > * { min-width: 0; }
+  .post-row:last-child { border-bottom: none; }
+
+  .author-box { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .author-meta strong { display: block; font-size: 0.92rem; color: var(--ink); }
+  .author-meta span { display: block; font-size: 0.8rem; color: var(--muted); }
+
+  .post-body .category {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .post-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .post-body p { color: var(--muted); margin: 0; font-size: 0.96rem; max-width: 68ch; }
+
+  /* Video link cards (YouTube cannot be embedded in a published page) */
+  .video-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .video-link:hover { border-color: var(--accent); background: var(--surface-hover); }
+  .play {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: grid;
+    place-items: center;
+  }
+  .play svg { width: 18px; height: 18px; fill: currentColor; margin-left: 2px; }
+  .video-text { min-width: 0; }
+  .video-text strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .video-text small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--muted); }
+  .video-text small span { color: var(--accent); font-weight: 500; }
+
+  .media-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .post-row:hover .media-card { border-color: #383838; background: var(--surface-hover); }
+  .media-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(255, 209, 26, 0.1);
+    display: grid;
+    place-items: center;
+  }
+  .media-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .media-card span { font-size: 0.82rem; color: var(--ink); font-weight: 500; line-height: 1.4; }
+  .media-card small { font-size: 0.75rem; color: var(--muted); }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 32px 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer strong { color: var(--ink); }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-main { padding: 44px 0; border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-side { padding: 32px 0; }
+    .post-row { grid-template-columns: 1fr; gap: 18px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 520px) {
+    .hero-stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; margin-right: 0; padding: 16px 0 0; }
+    .brand span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* Embedded YouTube Video */
+  .video-box { margin-top: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0d0d0d; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-caption { padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); }
+  .video-caption a { color: var(--accent); font-weight: 500; white-space: nowrap; }
+  .video-caption a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+
+<div class="topbar">
+  Personal English Blog · SENA Evidence <span>GA4-240202501-AA1-EV03</span>
+</div>
+
+<header class="navbar">
+  <div class="wrap navbar-inner">
+    <a href="#" class="brand">
+      <span class="brand-icon">EH</span>
+      <span>Edson R. Hurtado</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About Me</a>
+      <a href="#family">Family</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#work">Work Life</a>
+      <a href="#travel">Buenaventura</a>
+      <a href="#ai">AI &amp; Work</a>
+    </nav>
+    <a href="#ai" class="cta-pill">Featured Post</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-main">
+      <span class="eyebrow">@iamerh · Your Journey to Tech, Roots &amp; Culture Begins Here</span>
+      <h1>El mundo según Edson R. Hurtado</h1>
+      <p>A personal space exploring life in Cali, family values, Caribbean music production, mountain biking, enterprise IT infrastructure, and the future of artificial intelligence.</p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>6<span>+</span></strong>
+          <small>Personal Articles</small>
+        </div>
+        <div class="stat">
+          <strong>5<span>+</span> yrs</strong>
+          <small>IT Infrastructure</small>
+        </div>
+        <div class="stat">
+          <strong>10<span>+</span> yrs</strong>
+          <small>Music Production</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="side-card">
+        <span class="side-badge">SENA · ADSO Program</span>
+        <h3>Explore 6 Personal Chapters</h3>
+        <p>Written in English to share my background, professional trajectory in Cali, and perspective on AI.</p>
+        <a href="#about" class="btn-outline">Start Reading <span>↓</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="section-band">
+  <div class="wrap">
+    <span class="band-tag">A Knowledge &amp; Life Repository</span>
+    <h2>Explore All Blog Entries</h2>
+  </div>
+</section>
+
+<main class="wrap feed">
+  <!-- 01 About Me -->
+  <article class="post-row" id="about">
+    <div class="author-box">
+      <div class="avatar">01</div>
+      <div class="author-meta">
+        <strong>Edson R. Hurtado</strong>
+        <span>Cali, Colombia</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <span class="category">Introduction</span>
+      <h3>About Me</h3>
+      <p>Hello! My name is Edson Romario Hurtado. I am 28 years old and I live in Cali, Colombia. I work in corporate IT support and I am currently studying Software Analysis and Development at SENA. I consider myself a disciplined, curious, and analytical person who enjoys solving technical problems and building digital solutions.</p>
+    </div>
+    <div class="media-card">
+      <div class="media-icon">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>
+      </div>
+      <span>Software &amp; IT Profile</span>
+      <small>SENA · ADSO Student</small>
+    </div>
+  </article>
+
+  <!-- 02 My Family -->
+  <article class="post-row" id="family">
+    <div class="author-box">
+      <div class="avatar">02</div>
+      <div class="author-meta">
+        <strong>Edson R. Hurtado</strong>
+        <span>Roots &amp; Values</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <span class="category">Family</span>
+      <h3>My Family</h3>
+      <p>Family is the main pillar in my life. I share a very close bond with my mother, who has always taught me the value of hard work, resilience, and kindness. Even with busy schedules, we always make time to share homemade meals, talk about our goals, and support each other in every project.</p>
+    </div>
+    <div class="media-card">
+      <div class="media-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </div>
+      <span>Home &amp; Support</span>
+      <small>Core Personal Pillar</small>
+    </div>
+  </article>
+
+  <!-- 03 Hobbies -->
+  <article class="post-row" id="hobbies">
+    <div class="author-box">
+      <div class="avatar">03</div>
+      <div class="author-meta">
+        <strong>Edson R. Hurtado</strong>
+        <span>Beats &amp; Trails</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <span class="category">Interests</span>
+      <h3>Music and Mountain Bike</h3>
+      <p>Outside of technology, music is one of my biggest passions. I have over ten years of experience producing beats, especially Caribbean rhythms and salsa, which helps me express my creative side. On weekends, I also enjoy mountain biking around the trails near Cali to disconnect from screens and stay active.</p>
+    </div>
+    <div class="media-card">
+      <div class="media-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+      </div>
+      <span>Music &amp; MTB</span>
+      <small>Caribbean Rhythms &amp; Outdoors</small>
+    </div>
+  </article>
+
+  <!-- 04 Work Life -->
+  <article class="post-row" id="work">
+    <div class="author-box">
+      <div class="avatar">04</div>
+      <div class="author-meta">
+        <strong>Edson R. Hurtado</strong>
+        <span>IT Infrastructure</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <span class="category">Professional Life</span>
+      <h3>My Work Life</h3>
+      <p>I have more than five years of experience in L1 and L2 IT infrastructure support, managing Microsoft 365, Intune, and corporate devices. Through my work with Centronet and in-house support activities at Tecnoquímicas, I have strengthened my skills in incident resolution, endpoint deployment, and user service under high operational standards.</p>
+    </div>
+    <div class="media-card">
+      <div class="media-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+      </div>
+      <span>Enterprise Support</span>
+      <small>Centronet &amp; Tecnoquímicas</small>
+    </div>
+  </article>
+
+  <!-- 05 Travel -->
+  <article class="post-row" id="travel">
+    <div class="author-box">
+      <div class="avatar">05</div>
+      <div class="author-meta">
+        <strong>Edson R. Hurtado</strong>
+        <span>Valle del Cauca</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <span class="category">Travel</span>
+      <h3>A Tourist Place in Buenaventura</h3>
+      <p>One of my favorite destinations in Valle del Cauca is Juanchaco and Ladrilleros in Buenaventura. Surrounded by lush tropical rainforest and the Pacific Ocean, this place offers amazing beaches, whale watching between July and October, and delicious seafood. Visiting the coast always reminds me of the cultural and natural richness of our region.</p>
+
+      <div class="video-box">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/Da4uy42Lpko" title="LA BARRA, JUANCHACO, LADRILLEROS: Guía para no morir en el intento - PLAYAS BUENAVENTURA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="video-caption">
+            <span>Travel Guide: La Barra, Juanchaco &amp; Ladrilleros (Los Danis)</span>
+            <a href="https://www.youtube.com/watch?v=Da4uy42Lpko" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
+        </div>
+    </div>
+    <div class="media-card">
+      <div class="media-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+      </div>
+      <span>Colombian Pacific</span>
+      <small>Juanchaco, Ladrilleros &amp; La Barra</small>
+    </div>
+  </article>
+
+  <!-- 06 Current Topic -->
+  <article class="post-row" id="ai">
+    <div class="author-box">
+      <div class="avatar">06</div>
+      <div class="author-meta">
+        <strong>Edson R. Hurtado</strong>
+        <span>Future of Work</span>
+      </div>
+    </div>
+    <div class="post-body">
+      <span class="category">Current Topic</span>
+      <h3>AI Will Not Take Your Job; It Will Empower You</h3>
+      <p>Artificial intelligence is transforming every industry, especially IT and software development. Rather than replacing human professionals, AI acts as a copilot that automates repetitive tasks, speeds up troubleshooting, and improves decision-making. Those who learn how to integrate AI tools into their daily workflows will gain a major competitive advantage.</p>
+
+      <div class="video-box">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/sQgzs31DRDc" title="The REAL Reason AI Won't Take Your Job" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="video-caption">
+            <span>The REAL Reason AI Won't Take Your Job (The Diary Of A CEO Clips)</span>
+            <a href="https://www.youtube.com/watch?v=sQgzs31DRDc" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          </div>
+        </div>
+    </div>
+    <div class="media-card">
+      <div class="media-icon">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
+      </div>
+      <span>AI Copilots in IT</span>
+      <small>Automation &amp; Productivity</small>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div><strong>El mundo según Edson R. Hurtado</strong> · @iamerh</div>
+    <div>Blogger Project · Evidence GA4-240202501-AA1-EV03</div>
+  </div>
+</footer>
+
+</body>
+</html>
